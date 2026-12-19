@@ -1,28 +1,101 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Compras</title>
-    <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101114">
+  <title>Carrinho</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="zt-apps.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <form class="boxList">
-        <p class="alert"></p>
-        <h1 class="title">Lista de compras</h1>
-        <div class="groupInput">
-            <input type="text" id="text" placeholder="Adcione o item"/>
-            <button type="submit" class="btn">Salvar</button>
+  <div class="zt-app" id="principal">
+    <header class="zt-barra">
+      <h1>Carrinho<span class="zt-ponto">.</span></h1>
+      <button class="zt-icone-botao" id="compartilhar" type="button" aria-label="Copiar a lista para enviar" title="Copiar a lista"></button>
+      <div class="menu-caixa">
+        <button class="zt-icone-botao" id="abrir-menu" type="button" aria-label="Mais opções" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="menu" id="menu" role="menu" hidden>
+          <button type="button" role="menuitem" id="limpar-lista"></button>
+          <button type="button" role="menuitem" id="exportar"></button>
+          <button type="button" role="menuitem" id="importar"></button>
         </div>
-        <div class="container">
-            <div class="list"></div>
-        </div>
-    </form>
-    <script src="./main.js"></script>
-</body>
+      </div>
+    </header>
 
+    <div class="topo">
+      <form class="adicionar" id="adicionar" autocomplete="off">
+        <input class="zt-campo" id="novo-item" type="text" maxlength="120" placeholder="Ex.: 2 kg de arroz" aria-label="Adicionar item" list="">
+        <button class="zt-botao zt-botao--principal" type="submit" id="botao-adicionar" aria-label="Adicionar item"></button>
+      </form>
+      <div class="sugestoes" id="sugestoes" aria-label="Sugestões"></div>
+    </div>
+
+    <main class="zt-conteudo" id="conteudo">
+      <section class="resumo zt-cartao" id="resumo" hidden>
+        <div class="resumo-linha">
+          <span id="resumo-itens"></span>
+          <span id="resumo-total"></span>
+        </div>
+        <div class="progresso" aria-hidden="true"><span id="progresso"></span></div>
+        <div class="resumo-linha zt-apoio">
+          <span id="resumo-carrinho"></span>
+          <span id="resumo-total-carrinho"></span>
+        </div>
+      </section>
+
+      <div id="grupos"></div>
+
+      <div class="zt-vazio" id="vazio" hidden>
+        <img src="icone.svg" alt="">
+        <strong>Lista vazia</strong>
+        <span>Escreva o que precisa comprar, como "2 kg de arroz" ou "leite 3".</span>
+        <span class="ultima" id="ultima-compra" hidden></span>
+      </div>
+    </main>
+
+    <div class="rodape" id="rodape" hidden>
+      <button class="zt-botao zt-botao--principal" type="button" id="concluir"></button>
+    </div>
+  </div>
+
+  <!-- Folha de editar item -->
+  <section class="zt-folha" id="folha" hidden aria-labelledby="folha-titulo">
+    <header class="zt-barra">
+      <button class="zt-icone-botao" id="fechar-folha" type="button" aria-label="Fechar"></button>
+      <h2 class="folha-titulo" id="folha-titulo">Item</h2>
+      <button class="zt-icone-botao" id="apagar" type="button" aria-label="Apagar item"></button>
+    </header>
+    <form class="formulario" id="formulario" novalidate>
+      <label class="campo-rotulo" for="f-nome">Item</label>
+      <input class="zt-campo" id="f-nome" type="text" maxlength="120" required>
+      <p class="erro" id="erro-nome" hidden>Escreva o nome do item.</p>
+
+      <div class="dupla">
+        <div>
+          <label class="campo-rotulo" for="f-qtd">Quantidade</label>
+          <input class="zt-campo" id="f-qtd" type="text" inputmode="decimal" placeholder="1">
+        </div>
+        <div>
+          <label class="campo-rotulo" for="f-unidade">Unidade</label>
+          <select class="zt-campo" id="f-unidade"></select>
+        </div>
+      </div>
+
+      <label class="campo-rotulo" for="f-preco">Preço por unidade (opcional)</label>
+      <input class="zt-campo" id="f-preco" type="text" inputmode="decimal" placeholder="R$ 0,00">
+      <p class="zt-apoio" id="f-subtotal"></p>
+
+      <label class="campo-rotulo" for="f-categoria">Seção do mercado</label>
+      <select class="zt-campo" id="f-categoria"></select>
+
+      <button class="zt-botao zt-botao--principal salvar" type="submit">Salvar</button>
+    </form>
+  </section>
+
+  <script src="zt-comum.js"></script>
+  <script src="categorias.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

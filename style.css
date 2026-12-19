@@ -1,81 +1,57 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
-* {
-    margin: 0;
-    padding: 0;
-    font-family: 'Roboto', sans-serif;
+/* Carrinho: só o que é deste app. O padrão comum está em zt-apps.css. */
+.menu-caixa { position: relative; }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; min-width: 200px; padding: var(--zt-esp-1);
+  background: var(--zt-superficie); border: 1px solid var(--zt-borda); border-radius: var(--zt-raio-md);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column;
 }
-body {
-    height: 100vh;
-    background-color: rgb(234, 255, 254);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.menu button {
+  display: flex; align-items: center; gap: var(--zt-esp-3); min-height: var(--zt-alvo); padding: 0 var(--zt-esp-3);
+  border: 0; border-radius: var(--zt-raio-sm); background: none; text-align: left; cursor: pointer;
 }
+.menu button:hover { background: var(--zt-superficie-alta); }
+.menu svg { width: 20px; height: 20px; stroke: var(--zt-texto-apoio); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-.boxList {
-    background-color: aliceblue;
-    padding: 1rem;
-    border-radius: 10px;
-    box-shadow: 0px 2px 6px  rgb(50, 49, 49);
-}.boxList:hover{
-    box-shadow: 0px 4px 10px  rgb(50, 49, 49);
-    transition-duration: 0.5s;
-}.title {
-    margin: 1rem;
-    font-size: 200;
-    font-weight: 200;
-}
-.groupInput {
-    display: flex;
-    justify-content: center;
-}.alert{
-    color: rgb(252, 101, 101);
-    text-align: center;
-}
+.topo { padding: 0 var(--zt-esp-4) var(--zt-esp-2); }
+.adicionar { display: flex; gap: var(--zt-esp-2); }
+.adicionar .zt-botao { padding: 0; width: var(--zt-alvo); flex: 0 0 auto; border-radius: var(--zt-raio-sm); }
+.sugestoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--zt-esp-2); margin-top: var(--zt-esp-2); }
+.sugestao { border: 1px solid var(--zt-borda); cursor: pointer; font-size: var(--zt-texto-sm); padding: 6px 12px; color: var(--zt-texto); }
+.sugestao:hover { background: var(--zt-superficie-alta); }
+.sugestao svg { width: 14px; height: 14px; stroke: var(--zt-vermelho); fill: none; stroke-width: 2.6; stroke-linecap: round; }
 
-input{
-    height: 2rem;
-    width: 90%;
-    padding: 5px;
-    background-color: rgb(219, 238, 255);
-    border: 0;
-    border-radius: 5px 0 0 5px;
+.zt-conteudo { padding-bottom: 120px; }
+.resumo { margin-top: var(--zt-esp-1); }
+.resumo-linha { display: flex; justify-content: space-between; gap: var(--zt-esp-3); }
+.resumo-linha:first-child { font-weight: 600; }
+.progresso { height: 6px; margin: var(--zt-esp-3) 0 var(--zt-esp-2); border-radius: 3px; background: var(--zt-superficie); overflow: hidden; }
+.progresso span { display: block; height: 100%; width: 0; background: var(--zt-vermelho); border-radius: 3px; transition: width 250ms ease; }
+
+.item { display: flex; align-items: center; gap: var(--zt-esp-3); padding: var(--zt-esp-3) var(--zt-esp-4); cursor: pointer; }
+.item .info { flex: 1; min-width: 0; }
+.item .info strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.item .info span { display: block; color: var(--zt-texto-apoio); font-size: var(--zt-texto-sm); }
+.item .preco { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.item.no-carrinho { opacity: 0.6; }
+.item.no-carrinho .info strong { text-decoration: line-through; }
+
+.zt-vazio .ultima { display: block; margin-top: var(--zt-esp-4); font-size: var(--zt-texto-sm); }
+
+.rodape {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; justify-content: center;
+  padding: var(--zt-esp-3) var(--zt-esp-4) calc(var(--zt-esp-3) + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--zt-fundo) 30%);
 }
-.item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.btn-container {
-    display: flex;
-}.btn{
-    color: aliceblue;
-    padding: 5px;
-    background-color: rgb(116, 190, 255);
-    border: 0ch;
-    border-radius: 0 5px 5px 0;
-    cursor: pointer;
-}.delete-btn{
-    width: 1.6rem;
-    height: 1.6rem;
-    margin: 1px;
-    padding: 5px;
-    background-color: rgb(255, 110, 110);
-    color: aliceblue;
-    border: 0;
-    border-radius: 5px;
-    cursor: pointer;
-}.edit-btn{
-    width: 1.6rem;
-    height: 1.6rem;
-    margin: 1px;
-    padding: 5px;
-    background-color: rgb(88, 94, 255);
-    color: aliceblue;
-    border: 0;
-    border-radius: 5px;
-    cursor: pointer;
-}
-.lista {
-    margin: 1rem;
-}
+.rodape .zt-botao { width: 100%; max-width: 560px; min-height: 52px; }
+.zt-aviso { bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+.folha-titulo { flex: 1; margin: 0; font-size: var(--zt-texto-lg); font-weight: 700; }
+.formulario { flex: 1; overflow-y: auto; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 var(--zt-esp-4) var(--zt-esp-8); display: flex; flex-direction: column; }
+.campo-rotulo { font-size: var(--zt-texto-sm); font-weight: 600; color: var(--zt-texto-apoio); margin: var(--zt-esp-4) 0 var(--zt-esp-1); }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--zt-esp-3); }
+.dupla > div { display: flex; flex-direction: column; }
+select.zt-campo { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--zt-texto-apoio) 50%), linear-gradient(135deg, var(--zt-texto-apoio) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+.formulario .zt-apoio { margin: var(--zt-esp-2) 0 0; min-height: 1em; }
+.erro { color: var(--zt-erro); font-size: var(--zt-texto-sm); margin: var(--zt-esp-1) 0 0; }
+.salvar { margin-top: var(--zt-esp-8); }
