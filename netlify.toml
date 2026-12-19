@@ -1,0 +1,4 @@
+# O site no Netlify publica a mesma pasta www dos apps (o app com o padrão visual e as fontes).
+[build]
+  command = "node scripts/copiar-web.mjs"
+  publish = "www"

@@ -31,7 +31,8 @@ carrinho/
 ├── design/padrao/                   padrão visual dos apps da ZinidTech (cópia): cores, fonte Inter, componentes
 ├── design/icones/                   ícones no estilo do pacote (gerar-icones.py)
 ├── capacitor.config.json            app Android com.rayandiniz.carrinho
-├── scripts/copiar-web.mjs           copia o app e o padrão para www/
+├── scripts/copiar-web.mjs           copia o app e o padrão para www/ (usada também pelo site no Netlify)
+├── netlify.toml                     o site no Netlify publica a pasta www
 ├── android/                         projeto Android gerado pelo Capacitor
 ├── electron/main.cjs                janela do app de desktop (Linux e Windows)
 ├── build/                           ícones do desktop (icon.png e icon.ico)
