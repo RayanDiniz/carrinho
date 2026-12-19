@@ -1,0 +1,58 @@
+name: APK Android (debug)
+
+on:
+  push:
+    branches: [main, apps-zinidtech]
+  pull_request:
+  workflow_dispatch:
+
+# Permite criar a pré-release "teste" com o APK para baixar no celular.
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    # O Android SDK já vem instalado na máquina do GitHub (ANDROID_HOME).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Copiar o site para o projeto Android
+        run: npm run android:sync
+
+      - name: Gerar o APK de debug
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carrinho-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      # A cada push na main, o APK vai para a pré-release "teste", com um link fixo para baixar no celular:
+      # https://github.com/RayanDiniz/carrinho/releases/download/teste/carrinho-teste.apk
+      - name: Publicar o APK de teste
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk carrinho-teste.apk
+          gh release delete teste --yes --cleanup-tag || true
+          gh release create teste carrinho-teste.apk --prerelease --target "$GITHUB_SHA" \
+            --title "Carrinho (versão de teste)" \
+            --notes "APK de teste gerado do commit ${GITHUB_SHA::7} da main. Não é a versão de loja. Para instalar, abra o arquivo no celular e permita instalar apps desta fonte."
