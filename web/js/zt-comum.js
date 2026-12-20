@@ -3,7 +3,10 @@
 (function () {
   "use strict";
 
-  const nativo = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  // App Android: o Capacitor serve a página em https://localhost. A CSP da página pode bloquear a ponte
+  // JavaScript do Capacitor, então o endereço também conta.
+  const nativo = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) ||
+    (location.hostname === "localhost" && /Android/i.test(navigator.userAgent));
 
   function carregar(chave, padrao) {
     try {

@@ -2,9 +2,13 @@ name: Apps de desktop (Linux e Windows)
 
 on:
   push:
-    branches: [main, apps-zinidtech]
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   desktop:

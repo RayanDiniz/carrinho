@@ -5,18 +5,7 @@
   const CHAVE = "zt-carrinho";
   const $ = (id) => document.getElementById(id);
   const CATS = window.CATEGORIAS;
-  const UNIDADES = ["un", "kg", "g", "L", "ml", "pct", "cx", "dz", "lata"];
-  const SINONIMOS = {
-    un: "un", und: "un", unid: "un", unidade: "un", unidades: "un",
-    kg: "kg", kgs: "kg", quilo: "kg", quilos: "kg", kilo: "kg", kilos: "kg",
-    g: "g", gr: "g", grama: "g", gramas: "g",
-    l: "L", lt: "L", litro: "L", litros: "L",
-    ml: "ml",
-    pct: "pct", pc: "pct", pacote: "pct", pacotes: "pct",
-    cx: "cx", caixa: "cx", caixas: "cx",
-    dz: "dz", duzia: "dz", duzias: "dz",
-    lata: "lata", latas: "lata",
-  };
+  const { UNIDADES, normalizar, capitalizar, lerNumero, interpretar, adivinharCategoria, limparDados } = window.CarrinhoTexto;
   const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const numero = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 3 });
 
@@ -34,55 +23,6 @@
     ZT.salvar(CHAVE, dados);
   }
 
-  // ---------- Texto ----------
-  const normalizar = (t) => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
-  const capitalizar = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-  const lerNumero = (t) => {
-    const n = parseFloat(String(t).replace(/r\$\s*/i, "").replace(/\./g, (m, i, s) => (s.includes(",") ? "" : m)).replace(",", "."));
-    return Number.isFinite(n) && n > 0 ? Math.round(n * 1000) / 1000 : null;
-  };
-
-  // Entende "2 kg de arroz", "2kg arroz", "arroz 2 kg", "leite 3" e "3 leites".
-  function interpretar(texto) {
-    const limpo = texto.trim().replace(/\s+/g, " ");
-    const num = "(\\d+(?:[.,]\\d+)?)";
-    const uni = "([a-zA-Zçá]+)?";
-    let m = limpo.match(new RegExp(`^${num}\\s*${uni}\\s+(?:de\\s+|do\\s+|da\\s+)?(.+)$`, "i"));
-    let qtd = null, unidade = null, nome = limpo;
-    if (m) {
-      const u = m[2] && SINONIMOS[normalizar(m[2])];
-      qtd = lerNumero(m[1]);
-      if (m[2] && !u) nome = `${m[2]} ${m[3]}`; // "3 leites": a palavra é o nome, não unidade
-      else nome = m[3];
-      unidade = u || null;
-    } else if ((m = limpo.match(new RegExp(`^(.+?)\\s+${num}\\s*${uni}$`, "i")))) {
-      const u = m[3] && SINONIMOS[normalizar(m[3])];
-      if (!m[3] || u) {
-        nome = m[1];
-        qtd = lerNumero(m[2]);
-        unidade = u || null;
-      }
-    }
-    return { nome: capitalizar(nome.trim()), qtd: qtd || 1, unidade };
-  }
-
-  // Seção do mercado pela palavra mais específica do nome (expressões de 3 e 2 palavras primeiro).
-  const indice = (() => {
-    const mapa = new Map();
-    for (const c of CATS) for (const p of c.palavras.split(/\s+/).filter(Boolean)) mapa.set(p, c.id);
-    return mapa;
-  })();
-  function adivinharCategoria(nome) {
-    const palavras = normalizar(nome).split(" ");
-    for (const tam of [3, 2, 1]) {
-      for (let i = 0; i + tam <= palavras.length; i++) {
-        const chave = palavras.slice(i, i + tam).join("-");
-        if (indice.has(chave)) return indice.get(chave);
-        if (tam === 1 && chave.endsWith("s") && indice.has(chave.slice(0, -1))) return indice.get(chave.slice(0, -1));
-      }
-    }
-    return "outros";
-  }
 
   // ---------- Itens ----------
   const subtotal = (i) => (i.preco == null ? null : ["g", "ml"].includes(i.unidade) ? i.preco : i.preco * i.qtd);
@@ -102,13 +42,10 @@
     };
   }
 
-  dados = ZT.carregar(CHAVE, null);
-  if (!dados || !Array.isArray(dados.itens)) {
-    dados = { versao: 1, itens: [], historico: {}, compras: [] };
-    migrarListaAntiga();
-  }
-  dados.historico = dados.historico || {};
-  dados.compras = dados.compras || [];
+  // Os dados guardados passam pela conferência de texto.js antes de entrar na tela.
+  const guardados = ZT.carregar(CHAVE, null);
+  dados = limparDados(guardados, ZT.novoId);
+  if (!guardados || !Array.isArray(guardados.itens)) migrarListaAntiga();
 
   function lembrar(item, comprou) {
     const chave = normalizar(item.nome);
@@ -381,30 +318,22 @@
   $("importar").addEventListener("click", async () => {
     const lido = await ZT.importar();
     if (!lido) return;
+    const recebido = limparDados(lido, ZT.novoId);
     let n = 0;
-    for (const i of Array.isArray(lido.itens) ? lido.itens : []) {
-      if (!i || typeof i.nome !== "string" || dados.itens.some((x) => x.id === i.id)) continue;
-      dados.itens.push({
-        id: typeof i.id === "string" ? i.id : ZT.novoId(), nome: i.nome.slice(0, 120), qtd: lerNumero(i.qtd) || 1,
-        unidade: UNIDADES.includes(i.unidade) ? i.unidade : "un", preco: lerNumero(i.preco),
-        categoria: CATS.some((c) => c.id === i.categoria) ? i.categoria : adivinharCategoria(i.nome),
-        noCarrinho: !!i.noCarrinho, criado: Number(i.criado) || Date.now(),
-      });
+    for (const i of recebido.itens) {
+      if (dados.itens.some((x) => x.id === i.id)) continue;
+      dados.itens.push(i);
       n++;
     }
-    if (lido.historico && typeof lido.historico === "object") {
-      for (const [k, h] of Object.entries(lido.historico)) if (h && typeof h.nome === "string" && !dados.historico[k]) dados.historico[k] = h;
-    }
+    for (const [k, h] of Object.entries(recebido.historico)) if (!dados.historico[k]) dados.historico[k] = h;
     guardar();
     desenhar();
     ZT.aviso(`${n} ${n === 1 ? "item importado" : "itens importados"}.`);
   });
 
   window.addEventListener("storage", (e) => {
-    if (e.key === CHAVE && $("folha").hidden) { dados = ZT.carregar(CHAVE, dados); desenhar(); }
+    if (e.key === CHAVE && $("folha").hidden) { dados = limparDados(ZT.carregar(CHAVE, dados), ZT.novoId); desenhar(); }
   });
 
-  // Para os testes: expõe a leitura do texto.
-  window.__carrinho = { interpretar, adivinharCategoria };
   desenhar();
 })();

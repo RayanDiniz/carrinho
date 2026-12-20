@@ -2,9 +2,9 @@
    Base: tokens da marca (RayanDiniz/zinidtech, packages/ui/tokens) e o app da calculadora.
    Copie este arquivo para o app; não edite aqui as cores de um app só. Veja PADRAO-VISUAL.md. */
 
-@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fontes/Inter-Regular.otf") format("opentype"); }
-@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fontes/Inter-SemiBold.otf") format("opentype"); }
-@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("fontes/Inter-Bold.otf") format("opentype"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../fontes/Inter-Regular.otf") format("opentype"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../fontes/Inter-SemiBold.otf") format("opentype"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("../fontes/Inter-Bold.otf") format("opentype"); }
 
 :root {
   /* Marca */

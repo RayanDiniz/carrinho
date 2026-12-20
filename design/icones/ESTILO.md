@@ -1,37 +1,36 @@
-# Ícones dos apps simples da ZinidTech
+# Ícone do app Carrinho
 
-Um estilo só para todos os apps do pacote, a partir da marca ZinidTech (fundo escuro, branco e vermelho).
+O ícone segue o **padrão visual dos apps simples da ZinidTech** (fundo escuro, desenho branco e um único detalhe vermelho).
+O padrão completo, que vale para todos os apps do pacote, fica guardado fora deste repositório; aqui ficam só os arquivos do app Carrinho.
 A folha de referência está em `estilo-icones.png`.
 
-## Paleta
+## Paleta usada
 
 | Cor | Hex | Uso |
 |---|---|---|
-| Fundo | `#101114` | base do ícone e fundo dos apps |
+| Fundo | `#101114` | base do ícone e fundo do app |
 | Fundo alto | `#1C1D23` | topo do degradê do fundo |
-| Branco | `#FFFFFF` | traço principal do glifo |
-| Vermelho | `#E32636` | o único destaque de cada ícone |
-| Cinza | `#A1A1AA` | textos de apoio (fora do ícone) |
+| Branco | `#FFFFFF` | traço principal do desenho |
+| Vermelho ZinidTech | `#E32636` | o único destaque (o item dentro do carrinho) |
+| Cinza | `#A1A1AA` | textos de apoio, fora do ícone |
 
 ## Regras
 
-1. Fundo escuro em degradê vertical (`#1C1D23` em cima, `#101114` embaixo), cantos com raio de 22,5% do lado.
-2. Um glifo simples, centralizado, ocupando 52% do lado do ícone.
-3. Traço de 11% do glifo, com pontas e cantos redondos. Sem preenchimentos grandes.
-4. Tudo em branco, com exatamente um detalhe em vermelho (na calculadora, o sinal de igual).
-5. Sem texto, sombra, brilho ou contorno dentro do ícone.
-6. No Android, o glifo fica dentro da área segura do ícone adaptativo e tem versão monocromática para o tema do sistema.
-
-## Como fazer o ícone de um app novo
-
-1. Em `gerar-icones.py`, adicione um glifo em `GLIFOS`, desenhado num quadro de 100 x 100 com `linha`, `circulo` e `retangulo`.
-2. Marque uma única forma com a cor `V` (vermelho) e o resto com `B` (branco).
-3. Rode `python3 design/icones/gerar-icones.py` (precisa do Pillow e da fonte Inter). Saem o SVG, os ícones do Android, o `build/icon.png` e o `build/icon.ico` do desktop, e a folha atualizada.
-
-`notas`, `cronometro` e `tarefas` já estão desenhados como exemplos para os próximos apps.
+1. Fundo escuro em degradê vertical, cantos com raio de 22,5% do lado.
+2. Desenho centralizado, ocupando 52% do lado do ícone.
+3. Traço de 11% do desenho, com pontas e cantos redondos.
+4. Tudo em branco, com um único detalhe em vermelho.
+5. Sem texto, sombra ou contorno dentro do ícone.
+6. No Android, o desenho fica na área segura do ícone adaptativo e tem versão monocromática para o tema do sistema.
 
 ## Arquivos
 
-- `calculadora.svg`: ícone mestre em vetor.
-- `calculadora-1024.png`: ícone grande, para o site.
-- `calculadora-play-store-512.png`: ícone de 512 x 512 sem cantos, no formato que a Play Store pede.
+| Arquivo | O que é |
+|---|---|
+| `gerar-icones.py` | gera todos os ícones a partir do desenho (`npm run icones`) |
+| `carrinho.svg` | ícone mestre em vetor (também copiado para `web/icone.svg`) |
+| `carrinho-1024.png` | ícone grande, para o README e o site da ZinidTech |
+| `estilo-icones.png` | folha de referência |
+
+O script também escreve os ícones do Android (`android/app/src/main/res/mipmap-*` e telas de abertura),
+`desktop/linux/icon.png` e `desktop/windows/icon.ico`. O ícone e a imagem de destaque da Play Store saem de `npm run loja:imagens`.
