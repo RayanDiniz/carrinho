@@ -1,8 +1,12 @@
 {
   "appId": "com.rayandiniz.carrinho",
   "appName": "Carrinho",
-  "webDir": "www",
+  "webDir": "web",
   "backgroundColor": "#101114",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
   "plugins": {
     "SystemBars": {
       "style": "DARK",

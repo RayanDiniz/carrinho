@@ -1,18 +1,17 @@
-"""Gera os ícones dos apps simples da ZinidTech a partir de um só desenho.
+"""Gera todos os ícones da Carrinho a partir de um só desenho.
 
-Uso (na raiz do repositório):  python3 design/icones/gerar-icones.py
-O app deste repositório é o da constante APP, logo abaixo.
+Uso (na raiz do repositório):  npm run icones   (ou python3 design/icones/gerar-icones.py)
+Precisa do Pillow e da fonte Inter.
 
-Cada glifo é uma lista de formas num quadro de 100 x 100. O mesmo desenho vira:
-  - SVG mestre (design/icones/*.svg)
+O glifo é uma lista de formas num quadro de 100 x 100. O mesmo desenho vira:
+  - design/icones/carrinho.svg e carrinho-1024.png (ícone mestre)
+  - web/icone.svg (ícone da aba do navegador)
   - ícones do Android (adaptativo, redondo, legado e monocromático) e telas de abertura
-  - ícones do app de desktop (build/icon.png e build/icon.ico, usados pelo Electron)
-  - a folha de referência do estilo (design/icones/estilo-icones.png)
-Para um app novo, crie um glifo em GLIFOS seguindo as regras de ESTILO.md.
+  - desktop/linux/icon.png e desktop/windows/icon.ico (apps de desktop)
+  - design/icones/estilo-icones.png (folha de referência)
+O estilo segue o padrão visual dos apps simples da ZinidTech (veja ESTILO.md).
 """
 import os
-
-APP = "carrinho"  # glifo deste repositório (chave de GLIFOS)
 from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -36,39 +35,13 @@ COR = {B: BRANCO, V: VERMELHO}
 # ---------- Glifos ----------
 # ("linha", x1, y1, x2, y2, cor) | ("circulo", cx, cy, r, cor) | ("retangulo", x1, y1, x2, y2, raio, cor)
 GLIFOS = {
-    "calculadora": [
-        ("linha", 8, 25, 42, 25, B), ("linha", 25, 8, 25, 42, B),          # +
-        ("linha", 58, 25, 92, 25, B),                                        # −
-        ("linha", 13, 63, 37, 87, B), ("linha", 37, 63, 13, 87, B),          # ×
-        ("linha", 58, 66, 92, 66, V), ("linha", 58, 84, 92, 84, V),          # = (destaque)
-    ],
-    # Os outros apps do pacote.
-    "notas": [
-        ("retangulo", 16, 6, 84, 94, 14, B),
-        ("linha", 34, 28, 66, 28, B), ("linha", 34, 50, 66, 50, B), ("linha", 34, 72, 54, 72, V),
-    ],
-    "cronometro": [
-        ("circulo", 50, 56, 38, B), ("linha", 40, 6, 60, 6, B), ("linha", 50, 6, 50, 18, B),
-        ("linha", 50, 56, 66, 40, V),
-    ],
     "carrinho": [
         ("linha", 6, 16, 18, 16, B), ("linha", 18, 16, 28, 62, B), ("linha", 28, 62, 80, 62, B),
         ("linha", 80, 62, 92, 28, B), ("linha", 92, 28, 22, 28, B),
         ("circulo", 36, 84, 6, B), ("circulo", 72, 84, 6, B),
         ("linha", 42, 45, 74, 45, V),                                         # item no carrinho (destaque)
     ],
-    "agenda": [
-        ("retangulo", 8, 14, 92, 92, 14, B), ("linha", 8, 40, 92, 40, B),
-        ("linha", 30, 6, 30, 22, B), ("linha", 70, 6, 70, 22, B),
-        ("linha", 62, 68, 70, 68, V),                                         # dia marcado (destaque)
-    ],
-    "tarefas": [
-        ("linha", 10, 28, 20, 38, V), ("linha", 20, 38, 36, 18, V),
-        ("linha", 50, 28, 90, 28, B), ("linha", 14, 64, 36, 64, B), ("linha", 50, 64, 90, 64, B),
-        ("linha", 14, 88, 36, 88, B), ("linha", 50, 88, 90, 88, B),
-    ],
 }
-NOMES = {"calculadora": "Calculadora", "notas": "Notas", "agenda": "Agenda", "carrinho": "Carrinho", "cronometro": "Cronômetro", "tarefas": "Tarefas"}
 
 
 # ---------- Desenho em PNG ----------
@@ -200,12 +173,11 @@ def marca(img, cx, cy, tamanho):
 
 # ---------- Desktop (Electron) ----------
 def desktop(glifo):
-    pasta = os.path.join(RAIZ, "build")
-    os.makedirs(pasta, exist_ok=True)
-    icone(glifo, 1024, "quadrado").save(os.path.join(pasta, "icon.png"))
+    # Linux usa PNG grande; Windows usa ICO com vários tamanhos.
+    icone(glifo, 1024, "quadrado").save(os.path.join(RAIZ, "desktop", "linux", "icon.png"))
     tamanhos = [16, 24, 32, 48, 64, 128, 256]
     imagens = [icone(glifo, t, "quadrado") for t in tamanhos]
-    imagens[-1].save(os.path.join(pasta, "icon.ico"), sizes=[(t, t) for t in tamanhos], append_images=imagens[:-1])
+    imagens[-1].save(os.path.join(RAIZ, "desktop", "windows", "icon.ico"), sizes=[(t, t) for t in tamanhos], append_images=imagens[:-1])
 
 
 # ---------- Folha de referência ----------
@@ -214,19 +186,19 @@ def folha():
     img = Image.new("RGB", (W, H), "#0b0c0e")
     d = ImageDraw.Draw(img)
     f = lambda peso, t: ImageFont.truetype(f"{FONTES}/Inter-{peso}.otf", t)
-    d.text((120, 110), "Ícones dos apps simples", font=f("ExtraBold", 84), fill=BRANCO)
+    d.text((120, 110), "Ícone do app Carrinho", font=f("ExtraBold", 84), fill=BRANCO)
     marca(img, 0, 0, 1)  # carrega a fonte
-    d.text((120, 215), "Estilo único para o pacote de apps da ZinidTech", font=f("Medium", 40), fill=CINZA)
+    d.text((120, 215), "No padrão visual dos apps simples da ZinidTech", font=f("Medium", 40), fill=CINZA)
     marca_img = Image.new("RGB", (600, 120), "#0b0c0e")
     marca(marca_img, 300, 60, 64)
     img.paste(marca_img, (W - 720, 110))
 
     # Ícone principal e tamanhos
-    grande = icone(GLIFOS[APP], 520)
+    grande = icone(GLIFOS["carrinho"], 520)
     img.paste(grande, (120, 340), grande)
     x = 700
     for t in (192, 96, 48, 32):
-        ic = icone(GLIFOS[APP], t)
+        ic = icone(GLIFOS["carrinho"], t)
         img.paste(ic, (x, 340 + 520 - t), ic)
         d.text((x + t / 2, 340 + 520 + 40), f"{t}px", font=f("Medium", 28), fill=CINZA, anchor="mm")
         x += t + 60
@@ -234,13 +206,13 @@ def folha():
     x = 1450
     d.text((x, 340), "Formas no Android", font=f("SemiBold", 34), fill=BRANCO)
     for forma, rot in (("quadrado", "Quadrado"), ("circulo", "Círculo")):
-        ic = icone(GLIFOS[APP], 220, forma)
+        ic = icone(GLIFOS["carrinho"], 220, forma)
         img.paste(ic, (x, 410), ic)
         d.text((x + 110, 670), rot, font=f("Medium", 28), fill=CINZA, anchor="mm")
         x += 280
     mono = Image.new("RGBA", (220, 220), (0, 0, 0, 0))
     ImageDraw.Draw(mono).ellipse([0, 0, 219, 219], fill="#3a4a5c")
-    g = icone(GLIFOS[APP], 220, fundo=False, cor_unica="#dfe9f5")
+    g = icone(GLIFOS["carrinho"], 220, fundo=False, cor_unica="#dfe9f5")
     mono.alpha_composite(g)
     img.paste(mono, (x, 410), mono)
     d.text((x + 110, 670), "Tema do sistema", font=f("Medium", 28), fill=CINZA, anchor="mm")
@@ -264,34 +236,33 @@ def folha():
               "Traço de 11% do glifo, pontas e cantos redondos.",
               "Tudo branco, com um único detalhe vermelho.",
               "Sem texto, sombra ou contorno dentro do ícone.",
-              "Glifo no quadro de 100 em gerar-icones.py."]
+              "Glifo no quadro de 100, em gerar-icones.py."]
     for i, r in enumerate(regras):
         d.ellipse([rx, y + 82 + i * 52, rx + 12, y + 94 + i * 52], fill=VERMELHO)
         d.text((rx + 30, y + 88 + i * 52), r, font=f("Regular", 30), fill="#e4e4e7", anchor="lm")
 
-    # Exemplos do pacote
+    # Onde o ícone é usado
     y = 1380
-    d.text((120, y), "O pacote de apps simples da ZinidTech", font=f("SemiBold", 34), fill=BRANCO)
-    for i, chave in enumerate([APP] + [k for k in ("calculadora", "notas", "agenda", "carrinho") if k != APP]):
-        ic = icone(GLIFOS[chave], 170)
-        cx = 120 + i * 260
-        img.paste(ic, (cx, y + 60), ic)
-        d.text((cx + 85, y + 262), NOMES[chave], font=f("Medium", 28), fill=CINZA, anchor="mm")
+    d.text((120, y), "Onde ele aparece", font=f("SemiBold", 34), fill=BRANCO)
+    usos = ["Android: ícone adaptativo, redondo, monocromático e tela de abertura",
+            "Linux e Windows: desktop/linux/icon.png e desktop/windows/icon.ico",
+            "Site: web/icone.svg, na aba do navegador",
+            "Play Store: play-store/icone-512.png e a imagem de destaque"]
+    for i, u in enumerate(usos):
+        d.ellipse([120, y + 82 + i * 52, 132, y + 94 + i * 52], fill=VERMELHO)
+        d.text((150, y + 88 + i * 52), u, font=f("Regular", 30), fill="#e4e4e7", anchor="lm")
     img.save(os.path.join(RAIZ, "design", "icones", "estilo-icones.png"))
 
 
 if __name__ == "__main__":
     pasta = os.path.join(RAIZ, "design", "icones")
-    for chave, glifo in GLIFOS.items():
-        with open(os.path.join(pasta, f"{chave}.svg"), "w") as arq:
-            arq.write(svg(glifo))
-    # Ícone usado dentro do app (estado vazio e cabeçalho)
-    with open(os.path.join(RAIZ, "icone.svg"), "w") as arq:
-        arq.write(svg(GLIFOS[APP]))
-    icone(GLIFOS[APP], 1024).save(os.path.join(pasta, f"{APP}-1024.png"))
-    icone(GLIFOS[APP], 512, "cheio").save(os.path.join(pasta, f"{APP}-play-store-512.png"))
+    mestre = svg(GLIFOS["carrinho"])
+    for destino in (os.path.join(pasta, "carrinho.svg"), os.path.join(RAIZ, "web", "icone.svg")):
+        with open(destino, "w") as arq:
+            arq.write(mestre)
+    icone(GLIFOS["carrinho"], 1024).save(os.path.join(pasta, "carrinho-1024.png"))
     if os.path.isdir(os.path.join(RAIZ, "android")):
-        android(GLIFOS[APP])
-    desktop(GLIFOS[APP])
+        android(GLIFOS["carrinho"])
+    desktop(GLIFOS["carrinho"])
     folha()
     print("Ícones gerados.")

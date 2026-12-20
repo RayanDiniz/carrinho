@@ -1,4 +1,11 @@
-# O site no Netlify publica a mesma pasta www dos apps (o app com o padrão visual e as fontes).
+# Site do app Carrinho (carrinho-zinidtech.netlify.app): publica só a pasta web/.
 [build]
-  command = "node scripts/copiar-web.mjs"
-  publish = "www"
+  publish = "web"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
