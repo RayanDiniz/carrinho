@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://carrinho-zinidtech.netlify.app"><img src="https://img.shields.io/badge/Web-abrir%20no%20navegador-e32636?style=flat-square&logo=googlechrome&logoColor=white" alt="Web"></a>
-  <a href="https://github.com/RayanDiniz/carrinho/releases/latest/download/Carrinho-Android.apk"><img src="https://img.shields.io/badge/Android-baixar%20APK-101114?style=flat-square&logo=android&logoColor=3DDC84" alt="Android"></a>
+  <a href="https://github.com/RayanDiniz/carrinho/releases/download/teste-atual/Carrinho-Android-teste.apk"><img src="https://img.shields.io/badge/Android-baixar%20APK-101114?style=flat-square&logo=android&logoColor=3DDC84" alt="Android"></a>
   <a href="https://github.com/RayanDiniz/carrinho/releases/latest/download/Carrinho-Windows-Instalador.exe"><img src="https://img.shields.io/badge/Windows-baixar-101114?style=flat-square&logo=windows&logoColor=white" alt="Windows"></a>
   <a href="https://github.com/RayanDiniz/carrinho/releases/latest/download/Carrinho-Linux.AppImage"><img src="https://img.shields.io/badge/Linux-baixar-101114?style=flat-square&logo=linux&logoColor=white" alt="Linux"></a>
 </p>
@@ -28,9 +28,12 @@ e as versões antigas continuam na **[lista de versões](https://github.com/Raya
 | Plataforma | Download |
 |---|---|
 | 🌐 Web | [carrinho-zinidtech.netlify.app](https://carrinho-zinidtech.netlify.app) |
-| 🤖 Android | [Carrinho-Android.apk](https://github.com/RayanDiniz/carrinho/releases/latest/download/Carrinho-Android.apk) |
+| 🤖 Android | [APK de teste mais novo](https://github.com/RayanDiniz/carrinho/releases/download/teste-atual/Carrinho-Android-teste.apk) |
 | 🪟 Windows | [Instalador](https://github.com/RayanDiniz/carrinho/releases/latest/download/Carrinho-Windows-Instalador.exe) · [Portátil, sem instalar](https://github.com/RayanDiniz/carrinho/releases/latest/download/Carrinho-Windows-Portatil.exe) |
 | 🐧 Linux | [AppImage](https://github.com/RayanDiniz/carrinho/releases/latest/download/Carrinho-Linux.AppImage) · [.deb (Debian, Ubuntu, Mint)](https://github.com/RayanDiniz/carrinho/releases/latest/download/Carrinho-Linux.deb) |
+
+O APK do Android é sempre o teste mais novo da `main` (atualizado a cada mudança, sem precisar lançar versão).
+Os instaláveis de Windows e Linux saem na versão oficial mais nova; veja [docs/VERSOES.md](docs/VERSOES.md).
 
 No Android, permita instalar apps desta fonte quando o celular pedir. No Windows, se aparecer o aviso do SmartScreen,
 clique em **Mais informações** e depois em **Executar assim mesmo**.
